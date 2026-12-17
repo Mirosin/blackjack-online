@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: blackjack-online
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: node server/standalone.js
+    healthCheckPath: /health
+    envVars:
+      - key: ELECTRON_SKIP_BINARY_DOWNLOAD
+        value: "1"
+      - key: GIPHY_API_KEY
+        sync: false

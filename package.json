@@ -1,0 +1,60 @@
+{
+  "name": "blackjack-online",
+  "productName": "Blackjack Online",
+  "version": "1.1.0",
+  "description": "Arkadaşlarla gerçek para olmadan online blackjack (çip sistemi, masa, sohbet, müzik)",
+  "main": "electron/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "server": "node server/standalone.js",
+    "test": "node --test \"test/**/*.test.js\"",
+    "test:window": "electron . --selftest",
+    "dist": "electron-builder --win nsis --publish never",
+    "release": "powershell -ExecutionPolicy Bypass -File scripts/yayinla.ps1"
+  },
+  "build": {
+    "appId": "com.arkadaslar.blackjackonline",
+    "productName": "Blackjack Online",
+    "files": [
+      "electron/**",
+      "server/**",
+      "client/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Blackjack Online",
+      "artifactName": "BlackjackOnline-Setup.exe",
+      "runAfterFinish": true
+    },
+    "publish": [
+      {
+        "provider": "generic",
+        "url": "https://updates.invalid/"
+      }
+    ],
+    "directories": {
+      "output": "dist"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11",
+    "express": "^4.22.3",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "electron-builder": "^26.18.0",
+    "socket.io-client": "^4.8.4"
+  }
+}
