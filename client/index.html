@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Blackjack Online</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="felt-green back-red face-classic rail-wood">
+  <div id="stage">
+
+    <!-- ============ İLK AÇILIŞ: TAKMA AD ============ -->
+    <section id="screen-nick" class="screen">
+      <div class="center-card">
+        <div class="logo"><span class="logo-a">♠</span> BLACKJACK <span class="logo-b">♥</span></div>
+        <p class="muted">Hesap yok, şifre yok. Sadece bir takma ad yaz ve oyna.</p>
+        <input id="nick-input" class="input big" maxlength="20" placeholder="Takma adın" autocomplete="off">
+        <button id="nick-go" class="btn gold big">Devam</button>
+        <p id="nick-err" class="err"></p>
+      </div>
+    </section>
+
+    <!-- ============ ANA MENÜ ============ -->
+    <section id="screen-menu" class="screen">
+      <div class="menu-bg-cards"></div>
+      <div class="menu-wrap">
+        <div class="menu-left">
+          <div class="logo huge"><span class="logo-a">♠</span> BLACKJACK <span class="logo-b">♥</span></div>
+          <div class="subtitle">ONLINE • ARKADAŞLARLA • GERÇEK PARA YOK</div>
+          <div class="menu-buttons">
+            <button class="btn menu-btn gold" data-go="lobby">🌐 Online Masalar</button>
+            <button class="btn menu-btn" data-act="create">➕ Masa Aç</button>
+            <button class="btn menu-btn" data-act="solo">🃏 Tek Başına Oyna</button>
+            <button class="btn menu-btn" data-act="friends">👥 Arkadaşlar <span class="badge" data-badge="friends"></span></button>
+            <button class="btn menu-btn" data-act="settings">⚙️ Ayarlar</button>
+            <button class="btn menu-btn" data-act="rules">📖 Kurallar</button>
+            <button class="btn menu-btn danger" data-act="quit">⏻ Çıkış</button>
+          </div>
+        </div>
+        <div class="menu-right">
+          <div class="profile-card">
+            <div class="pc-row">
+              <div class="avatar" data-bind="avatar"></div>
+              <div>
+                <div class="pc-nick"><span data-bind="nickname"></span> <button class="icon-btn" data-act="nick" title="Takma adı değiştir">✏️</button></div>
+                <div class="pc-code">Arkadaş kodun: <b data-bind="code"></b> <button class="icon-btn" data-act="copycode" title="Kopyala">📋</button></div>
+              </div>
+            </div>
+            <div class="pc-chips"><span class="chip-ico"></span><span data-bind="chips"></span></div>
+            <div class="pc-add">
+              <div class="muted small">Çip ekle (ücretsiz, sadece eğlence için):</div>
+              <div class="row">
+                <button class="btn sm" data-add="1000">+1.000</button>
+                <button class="btn sm" data-add="10000">+10.000</button>
+                <button class="btn sm" data-add="100000">+100.000</button>
+                <button class="btn sm" data-add="1000000">+1M</button>
+              </div>
+              <div class="row">
+                <input id="chip-custom" class="input" type="number" min="1" placeholder="İstediğin miktar">
+                <button class="btn sm gold" data-act="addcustom">Ekle</button>
+              </div>
+            </div>
+            <div class="conn-line"><span class="dot" data-bind="conndot"></span> <span data-bind="connText"></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LOBİ ============ -->
+    <section id="screen-lobby" class="screen">
+      <header class="topbar">
+        <button class="btn sm" data-go="menu">← Menü</button>
+        <h2>Online Masalar</h2>
+        <div class="grow"></div>
+        <input id="lobby-filter" class="input" placeholder="Masa ara…">
+        <button class="btn sm gold" data-act="create">➕ Masa Aç</button>
+        <button class="btn sm" data-act="solo">🃏 Tek Başına</button>
+        <button class="btn sm" data-act="friends">👥 <span class="badge" data-badge="friends"></span></button>
+        <button class="btn sm" data-act="settings">⚙️</button>
+        <div class="top-chips"><span class="chip-ico"></span><span data-bind="chips"></span></div>
+      </header>
+      <div id="lobby-list" class="lobby-list"></div>
+    </section>
+
+    <!-- ============ MASA ============ -->
+    <section id="screen-table" class="screen">
+      <header class="topbar table-top">
+        <button class="btn sm danger" data-act="leave">← Masadan Çık</button>
+        <div class="t-title"><span id="t-name"></span> <span id="t-lock"></span></div>
+        <div id="t-rules" class="t-rules"></div>
+        <div class="grow"></div>
+        <button class="btn sm" data-act="music">🎵 Müzik</button>
+        <button class="btn sm" data-act="invite">✉️ Davet</button>
+        <button class="btn sm" data-act="friends">👥 <span class="badge" data-badge="friends"></span></button>
+        <button class="btn sm" data-act="settings">⚙️</button>
+        <div class="top-chips"><span class="chip-ico"></span><span data-bind="chips"></span></div>
+      </header>
+
+      <div id="table-area">
+        <div id="felt">
+          <svg class="felt-text" viewBox="0 0 1440 860">
+            <defs><path id="arcPath" d="M 230 330 Q 720 640 1210 330" /></defs>
+            <text><textPath href="#arcPath" startOffset="50%" text-anchor="middle" id="felt-arc-text">BLACKJACK 3:2 ÖDER</textPath></text>
+          </svg>
+          <div class="felt-sub" id="felt-sub">Kurpiyer soft 17'de durur • Sigorta 2:1 öder</div>
+          <div id="shoe"><div class="shoe-box"></div><div class="shoe-info" id="shoe-info"></div></div>
+          <div id="discard"></div>
+          <div id="dealer">
+            <div class="dealer-label">KURPİYER <span class="bot">🤖</span></div>
+            <div class="hand dealer-hand" id="dealer-cards"></div>
+            <div class="total-badge" id="dealer-total"></div>
+          </div>
+          <div id="center-msg"></div>
+          <div id="seats"></div>
+        </div>
+
+        <!-- alt kontrol çubuğu -->
+        <div id="controls">
+          <div id="ctl-start" class="ctl">
+            <span class="ctl-text" id="start-text"></span>
+            <button class="btn gold big" id="btn-start">▶ Oyunu Başlat</button>
+          </div>
+          <div id="ctl-bet" class="ctl">
+            <div class="bet-chips">
+              <button class="pchip c10" data-chip="10">10</button>
+              <button class="pchip c50" data-chip="50">50</button>
+              <button class="pchip c100" data-chip="100">100</button>
+              <button class="pchip c500" data-chip="500">500</button>
+              <button class="pchip c1k" data-chip="1000">1K</button>
+              <button class="pchip c5k" data-chip="5000">5K</button>
+              <button class="pchip c25k" data-chip="25000">25K</button>
+            </div>
+            <div class="bet-amount"><span class="muted small">Bahis</span><span id="bet-pending">0</span></div>
+            <button class="btn sm" id="btn-bet-clear">Temizle</button>
+            <button class="btn sm" id="btn-bet-repeat">Tekrarla</button>
+            <button class="btn sm" id="btn-bet-x2">x2</button>
+            <button class="btn gold" id="btn-bet-place">Bahis Koy</button>
+            <button class="btn danger sm" id="btn-bet-cancel">Bahsi Geri Al</button>
+          </div>
+          <div id="ctl-ins" class="ctl">
+            <span class="ctl-text" id="ins-text">Kurpiyer As gösteriyor. Sigorta ister misin?</span>
+            <button class="btn gold" id="btn-ins-yes">Sigorta Al</button>
+            <button class="btn" id="btn-ins-no">Hayır</button>
+          </div>
+          <div id="ctl-play" class="ctl">
+            <button class="btn act" data-action="hit">Kart Çek<kbd>H</kbd></button>
+            <button class="btn act" data-action="stand">Dur<kbd>S</kbd></button>
+            <button class="btn act" data-action="double">İkiye Katla<kbd>D</kbd></button>
+            <button class="btn act" data-action="split">Böl<kbd>P</kbd></button>
+            <button class="btn act" data-action="surrender">Teslim Ol<kbd>R</kbd></button>
+          </div>
+          <div id="ctl-wait" class="ctl"><span class="ctl-text" id="wait-text"></span></div>
+        </div>
+      </div>
+
+      <!-- sohbet -->
+      <aside id="chat">
+        <div class="chat-head">Masa Sohbeti</div>
+        <div id="chat-log" class="chat-log"></div>
+        <div class="chat-input-row">
+          <button class="icon-btn big" data-picker="chat" title="Emoji / GIF / Sticker">😀</button>
+          <input id="chat-input" class="input" maxlength="400" placeholder="Mesaj yaz…" autocomplete="off">
+          <button class="btn sm gold" id="chat-send">Gönder</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- ============ MODALLAR ============ -->
+    <div id="modal-root"></div>
+    <div id="picker" class="picker hidden"></div>
+    <div id="music-panel" class="panel hidden"></div>
+    <div id="toasts"></div>
+  </div>
+
+  <div id="yt-host"><div id="yt-player"></div></div>
+  <div id="yt-probe-host"><div id="yt-probe"></div></div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
